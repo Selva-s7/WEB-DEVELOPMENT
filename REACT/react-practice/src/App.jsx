@@ -27,7 +27,8 @@ const [gituser,setGitHubUser]=useState(null);
   }
  ,[]);
  useEffect(()=>{
-  const fetchUser= async()=>
+  const timer=setTimeout(()=>{
+       const fetchUser= async()=>
     {
       try
       {
@@ -55,8 +56,10 @@ const [gituser,setGitHubUser]=useState(null);
         <p>{e.message}</p>
       }
     }
-    fetchUser();
- },[])
+   fetchUser(); 
+  },5000)
+  return ()=>{clearInterval(timer);}
+ },[form.name])
  const handleSubmit=(e)=>{e.preventDefault();
   if(form.name.trim()==="")
   {
