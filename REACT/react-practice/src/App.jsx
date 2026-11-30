@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import './App.css'
 import Card from './Usercard';
+import Page from './Page';
 function App() {
  const name='SELVA';
  const bio='AN AIML ENGINEER WHO IS ALSO BUILDING WEBSITE OUT OF HIS CURIOSITY';
  const role='webdev';
+
+
  const [value,updateValue]=useState(0);
  const [isValid,toggle]=useState(false);
  console.log("check")
@@ -14,6 +17,8 @@ function App() {
  const [form,updateForm]=useState({name:"",email:"",password:""});
  const [error,setError]=useState(""); 
 const [gituser,setGitHubUser]=useState(null);
+const [lname,setlname]=useState("SELVA");
+const [selectedUser,setSelectedUser]=useState(null);
  const users=[
   {id:1,name:'SELVA',role:'AIML ENGINNER'},
   {id:2,name:'KALAI',role:'ETHICAL HACKER'},
@@ -84,7 +89,7 @@ const [gituser,setGitHubUser]=useState(null);
   return (
     <div>
       <p>PLEASE LOG IN</p>
-      <button onClick={()=>{LogIn(!isLogged)}}>LOG IN</button>
+      <button onClick={()=>LogIn(!isLogged)}>LOG IN</button>
     </div>
   )
  }
@@ -123,8 +128,9 @@ const [gituser,setGitHubUser]=useState(null);
     </div>
       <div>
       {users.map((user)=>{
-         return <Card key={user.id} name={user.name} role={user.role}/> // There is hard rule in JSX custom component must start with caps so that it can differentiate between inbuilt- tags and custom compenonents
+          return <Card key={user.id} onSelect={()=>setSelectedUser(user.name)} name={user.name} role={user.role}/>; // There is hard rule in JSX custom component must start with caps so that it can differentiate between inbuilt- tags and custom compenonents
       })}
+      <p>SelectedUser={selectedUser}</p>
       </div>
 
     <div>
@@ -154,14 +160,12 @@ const [gituser,setGitHubUser]=useState(null);
     {error&& <p style={{color:"red"}}>{error}</p>}
 
     <div>
-
     </div>
-
+      <Page lname={lname}/>
+      <button onClick={()=>setlname("Kalai")}>click</button>
   </div>
 
   )
 }
 }
-
-
 export default App
