@@ -31,6 +31,7 @@ const [selectedUser,setSelectedUser]=useState(null);
  return ()=>{clearInterval(interval)};
   }
  ,[]);
+
  useEffect(()=>{
   const timer=setTimeout(()=>{
        const fetchUser= async()=>
@@ -65,6 +66,7 @@ const [selectedUser,setSelectedUser]=useState(null);
   },5000)
   return ()=>{clearInterval(timer);}
  },[form.name])
+
  const handleSubmit=(e)=>{e.preventDefault();
   if(form.name.trim()==="")
   {
@@ -84,6 +86,7 @@ const [selectedUser,setSelectedUser]=useState(null);
   setError("")
 
  }
+
  if(!isLogged)
  {
   return (
@@ -93,6 +96,7 @@ const [selectedUser,setSelectedUser]=useState(null);
     </div>
   )
  }
+ 
  else
  {
   
