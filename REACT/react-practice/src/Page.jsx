@@ -1,5 +1,5 @@
 import  Greetings from './Greetings'
-function Page({lname}) {           
- return <Greetings lname={lname}/>;
+function Page() {           
+ return <Greetings/>;
 }
 export default Page;

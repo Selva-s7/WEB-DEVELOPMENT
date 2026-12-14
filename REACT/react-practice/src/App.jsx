@@ -3,11 +3,14 @@ import { useEffect } from 'react';
 import './App.css'
 import Card from './Usercard';
 import Page from './Page';
+import { NameContext } from './NameContext';
+import { createContext } from 'react';
+export const DegreeContext=createContext("ECE")
 function App() {
  const name='SELVA';
  const bio='AN AIML ENGINEER WHO IS ALSO BUILDING WEBSITE OUT OF HIS CURIOSITY';
  const role='webdev';
-
+const degree="CSE(AI&DS)"
 
  const [value,updateValue]=useState(0);
  const [isValid,toggle]=useState(false);
@@ -19,6 +22,7 @@ function App() {
 const [gituser,setGitHubUser]=useState(null);
 const [lname,setlname]=useState("SELVA");
 const [selectedUser,setSelectedUser]=useState(null);
+
  const users=[
   {id:1,name:'SELVA',role:'AIML ENGINNER'},
   {id:2,name:'KALAI',role:'ETHICAL HACKER'},
@@ -165,8 +169,11 @@ const [selectedUser,setSelectedUser]=useState(null);
 
     <div>
     </div>
-      <Page lname={lname}/>
-      <button onClick={()=>setlname("Kalai")}>click</button>
+      <NameContext.Provider value={{lname,role,setlname}}>
+        <DegreeContext.Provider value={degree}>
+          <Page/>
+        </DegreeContext.Provider>
+      </NameContext.Provider>
   </div>
 
   )
