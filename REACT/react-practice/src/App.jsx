@@ -4,7 +4,9 @@ import './App.css'
 import Card from './Usercard';
 import Page from './Page';
 import { NameContext } from './NameContext';
+import { ThemeContext } from './ThemeContext';
 import { createContext } from 'react';
+import ThemeButton from './ThemeButton';
 export const DegreeContext=createContext("ECE")
 function App() {
  const name='SELVA';
@@ -22,6 +24,7 @@ const degree="CSE(AI&DS)"
 const [gituser,setGitHubUser]=useState(null);
 const [lname,setlname]=useState("SELVA");
 const [selectedUser,setSelectedUser]=useState(null);
+const [theme,toggleTheme]=useState("Darkness")
 
  const users=[
   {id:1,name:'SELVA',role:'AIML ENGINNER'},
@@ -174,6 +177,10 @@ const [selectedUser,setSelectedUser]=useState(null);
           <Page/>
         </DegreeContext.Provider>
       </NameContext.Provider>
+      <ThemeContext.Provider value={{theme,toggleTheme}}>
+        <ThemeButton/>
+        <Page/>
+      </ThemeContext.Provider>
   </div>
 
   )

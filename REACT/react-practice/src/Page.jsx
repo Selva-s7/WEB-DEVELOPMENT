@@ -1,5 +1,7 @@
 import  Greetings from './Greetings'
 function Page() {           
- return <Greetings/>;
+ return(
+ <Greetings/>
+ );
 }
 export default Page;
