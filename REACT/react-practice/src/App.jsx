@@ -171,18 +171,16 @@ const [theme,toggleTheme]=useState("Darkness")
     {error&& <p style={{color:"red"}}>{error}</p>}
 
     <div>
-    </div>
       <NameContext.Provider value={{lname,role,setlname}}>
         <DegreeContext.Provider value={degree}>
+           <ThemeContext.Provider value={{theme,toggleTheme}}>
           <Page/>
+          <ThemeButton/>
+           </ThemeContext.Provider>
         </DegreeContext.Provider>
-      </NameContext.Provider>
-      <ThemeContext.Provider value={{theme,toggleTheme}}>
-        <ThemeButton/>
-        <Page/>
-      </ThemeContext.Provider>
+        </NameContext.Provider>
+    </div>
   </div>
-
   )
 }
 }

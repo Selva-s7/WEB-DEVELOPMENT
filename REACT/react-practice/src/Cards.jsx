@@ -3,11 +3,9 @@ import { ThemeContext } from "./ThemeContext";
 function Cards()
 {
     const {theme,toggleTheme}=useContext(ThemeContext)
-    const toggle= theme==="Light"?"Dark":"Light"
+   
     return(
-        <div style={{color:theme}}>
-            <button onClick={()=>toggleTheme(toggle)}>Change theme</button>
-        </div>
+        <p style={{color:theme==="Light"?"red":"green"}}>THE DISPLAY COLOR IS {theme}</p>
     )
 }
 export default Cards;

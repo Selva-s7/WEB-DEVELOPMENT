@@ -6,7 +6,6 @@ function ThemeButton()
     const toggle= theme==="Light"?"Dark":"Light"
     return(
         <div>
-            <p>The current theme is {theme}</p>
             <button onClick={()=>toggleTheme(toggle)}>Change Theme</button>
         </div>
     )
