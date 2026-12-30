@@ -12,7 +12,7 @@ function Projects({projects})
             ))
         }
        </ul>
-      <Link to="/project/27">NONEXISTENCE</Link>
+      <Link to="/project/27">Yet to be done </Link>
         </>
     
     )

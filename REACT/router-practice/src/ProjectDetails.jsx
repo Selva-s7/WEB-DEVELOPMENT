@@ -15,7 +15,7 @@ function ProjectDetails({projects})
         <>
         <p>{chosenproject.name}</p>
         <p>{chosenproject.tech}</p>
-        <button onClick={handleClick}>Go BACK</button>
+        <button onClick={handleClick}>GO BACK</button>
         </>
     )
 }
