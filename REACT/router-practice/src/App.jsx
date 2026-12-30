@@ -5,12 +5,15 @@ import NotFound from "./NotFound";
 import Contact from "./Contact";
 import ProjectDetails from "./ProjectDetails";
 import Layout from "./Layout";
+import ProtectedRoute from "./ProtectedRoute";
+import Dashboard from "./Dashboard";
+import Login from "./Login";
 import { Route,Routes} from "react-router";
 import { useState } from "react";
 function App()
 {
    const [counter,updateCounter]=useState(0)
-   
+   const [login,setLogin]=useState(false)
    const projects=[
     {id:1,name:"Weather FINDER",tech:"JAVASCRIPT"},
     {id:2,name:"CAT-VS-IDENTIFIERS",tech:"PYTORCH CNN"},
@@ -25,6 +28,10 @@ function App()
      <Route path="about" element={<About/>}/>
      <Route path="contact" element={<Contact/>}/>
      <Route path="*" element={<NotFound/>}/>
+      <Route element={<ProtectedRoute isLoggedIn={login}/>}>
+        <Route path="dashboard" element={<Dashboard/>}/>
+      </Route>
+      <Route path="login" element={<Login onLogin={()=>setLogin(true)}/>}/>
         </Route>
     </Routes>
     </>
