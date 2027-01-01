@@ -9,13 +9,13 @@ import ProtectedRoute from "./ProtectedRoute";
 import Dashboard from "./Dashboard";
 import Login from "./Login";
 import useCounter from "./useCounter";
+import useLocalStorage from "./useLocalStorage";
 import { Route,Routes} from "react-router";
-import { useState } from "react";
 import Panel from "./panel";
 function App()
 {
-   const [counter,updateCounter]=useState(0)
-   const [login,setLogin]=useState(false)
+   const [counter,updateCounter]=useLocalStorage("count",0);
+   const [login,setLogin]=useLocalStorage("login",false)
    const projects=[
     {id:1,name:"Weather FINDER",tech:"JAVASCRIPT"},
     {id:2,name:"CAT-VS-IDENTIFIERS",tech:"PYTORCH CNN"},
