@@ -12,6 +12,7 @@ import useCounter from "./useCounter";
 import useLocalStorage from "./useLocalStorage";
 import { Route,Routes} from "react-router";
 import Panel from "./panel";
+import Users from "./users"
 function App()
 {
    const [counter,updateCounter]=useLocalStorage("count",0);
@@ -32,6 +33,7 @@ function App()
      <Route path="contact" element={<Contact/>}/>
      <Route path="*" element={<NotFound/>}/>
      <Route path="panel" element={<Panel/>}/>
+     <Route path="users" element={<Users/>}/>
       <Route element={<ProtectedRoute isLoggedIn={login}/>}>
         <Route path="dashboard" element={<Dashboard/>}/>
       </Route>
